@@ -1,0 +1,4 @@
+add {name='5', price=55, cost=3,00, uom=null, manufacturer=e}
+update 2 {name='222', price=67, cost=3,00, uom=null, manufacturer=e}
+show
+execute_script aa
