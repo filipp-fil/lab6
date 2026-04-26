@@ -25,7 +25,7 @@ public class Organization implements Serializable {
     public OrganizationType getType() { return type; }
     public Address getPostalAddress() { return postalAddress; }
 
-    // Setters
+
     public void setId(int id) { this.id = id; }
     public void setName(String name) { this.name = name; }
     public void setAnnualTurnover(Float annualTurnover) { this.annualTurnover = annualTurnover; }

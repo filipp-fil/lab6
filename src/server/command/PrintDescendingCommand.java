@@ -18,7 +18,7 @@ public class PrintDescendingCommand implements Command {
 
     @Override
     public Response execute(Request request) {
-        // Сортируем по ID в обратном порядке
+
         List<Product> products = collectionManager.getCollection().stream()
                 .sorted(Comparator.comparingLong(Product::getId).reversed())
                 .collect(Collectors.toList());
