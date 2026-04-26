@@ -1,0 +1,49 @@
+package client.command;
+
+import client.console.ConsoleReader;
+import common.command.Request;
+
+public class UpdateClientCommand implements ClientCommand {
+
+    @Override
+    public Request build(ConsoleReader console, String args) {
+        if (args == null || args.isEmpty()) {
+            System.err.println("Укажите ID продукта");
+            return null;
+        }
+
+        int firstSpace = args.indexOf(" ");
+
+        if (firstSpace > 0) {
+            try {
+                long id = Long.parseLong(args.substring(0, firstSpace));
+                String productData = args.substring(firstSpace + 1).trim();
+
+                if (productData.startsWith("{")) {
+                    return Request.updateFromString(id, productData);
+                } else {
+                    System.out.println("Введите новые данные для продукта (ID " + id + " будет сохранён):");
+                    return Request.update(id, console.readProduct());
+                }
+            } catch (NumberFormatException e) {
+                System.err.println("Неверный формат ID");
+                return null;
+            }
+        } else {
+            try {
+                long id = Long.parseLong(args);
+                System.out.println("Введите новые данные для продукта (ID " + id + " будет сохранён):");
+                return Request.update(id, console.readProduct());
+            } catch (NumberFormatException e) {
+                System.err.println("Неверный формат ID");
+                return null;
+            }
+        }
+    }
+
+    @Override
+    public String getName() { return "update"; }
+
+    @Override
+    public String getDescription() { return "обновить продукт"; }
+}

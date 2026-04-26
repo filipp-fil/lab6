@@ -3,6 +3,7 @@ package server.command;
 import common.command.Request;
 import common.response.Response;
 import common.model.Product;
+import common.factory.ProductFactory;
 import server.collection.CollectionManager;
 
 public class RemoveGreaterCommand implements Command {
@@ -14,13 +15,18 @@ public class RemoveGreaterCommand implements Command {
 
     @Override
     public Response execute(Request request) {
-        Product product = request.getProduct();
-        if (product == null && request.getProductString() != null) {
-            return Response.error("Для remove_greater нужен продукт для сравнения");
-        }
+        try {
+            Product threshold = ProductFactory.createProduct(
+                    request.getProductString(),
+                    request.getProduct()
+            );
 
-        int removed = collectionManager.removeGreater(product);
-        return Response.success("Удалено элементов: " + removed);
+            int removed = collectionManager.removeGreater(threshold);
+            return Response.success("Удалено элементов: " + removed);
+
+        } catch (ProductFactory.ProductCreationException e) {
+            return Response.error(e.getMessage());
+        }
     }
 
     @Override

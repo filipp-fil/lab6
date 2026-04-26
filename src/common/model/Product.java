@@ -28,7 +28,7 @@ public class Product implements Comparable<Product>, Serializable {
         this.manufacturer = manufacturer;
     }
 
-    // Getters
+
     public long getId() { return id; }
     public String getName() { return name; }
     public Coordinates getCoordinates() { return coordinates; }
@@ -38,7 +38,6 @@ public class Product implements Comparable<Product>, Serializable {
     public UnitOfMeasure getUnitOfMeasure() { return unitOfMeasure; }
     public Organization getManufacturer() { return manufacturer; }
 
-    // Setters (добавлены)
     public void setId(long id) { this.id = id; }
     public void setName(String name) { this.name = name; }
     public void setCoordinates(Coordinates coordinates) { this.coordinates = coordinates; }

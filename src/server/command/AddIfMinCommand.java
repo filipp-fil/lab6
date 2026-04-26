@@ -3,6 +3,7 @@ package server.command;
 import common.command.Request;
 import common.response.Response;
 import common.model.Product;
+import common.factory.ProductFactory;
 import server.collection.CollectionManager;
 
 public class AddIfMinCommand implements Command {
@@ -14,17 +15,22 @@ public class AddIfMinCommand implements Command {
 
     @Override
     public Response execute(Request request) {
-        Product product = request.getProduct();
-        if (product == null) {
-            return Response.error("Не указан продукт для добавления");
-        }
+        try {
+            Product product = ProductFactory.createProduct(
+                    request.getProductString(),
+                    request.getProduct()
+            );
 
-        product.setId(collectionManager.generateId());
+            product.setId(collectionManager.generateId());
 
-        if (collectionManager.addIfMin(product)) {
-            return Response.success("Добавлен (меньше минимального)");
+            if (collectionManager.addIfMin(product)) {
+                return Response.success("Добавлен (меньше минимального)");
+            }
+            return Response.success("Не добавлен (не меньше минимального)");
+
+        } catch (ProductFactory.ProductCreationException e) {
+            return Response.error(e.getMessage());
         }
-        return Response.success("Не добавлен (не меньше минимального)");
     }
 
     @Override
