@@ -2,9 +2,9 @@ package client;
 
 import client.command.*;
 import client.console.ConsoleReader;
-import common.command.Request;
-import java.util.HashMap;
-import java.util.Map;
+import common.request.*;
+import java.util.*;
+
 
 public class ClientCommandRegistry {
     private final Map<String, ClientCommand> commands = new HashMap<>();
@@ -14,13 +14,16 @@ public class ClientCommandRegistry {
     }
 
     private void registerCommands() {
-        register(new SimpleClientCommand("help", "показать справку", Request::help));
-        register(new SimpleClientCommand("info", "информация о коллекции", Request::info));
-        register(new SimpleClientCommand("show", "показать все продукты", Request::show));
-        register(new SimpleClientCommand("clear", "очистить коллекцию", Request::clear));
-        register(new SimpleClientCommand("save", "сохранить коллекцию", Request::save));
-        register(new SimpleClientCommand("print_descending", "вывести в обратном порядке", Request::printDescending));
-        register(new SimpleClientCommand("print_unique_manufacture_cost", "уникальные стоимости", Request::printUniqueCost));
+
+        register(new SimpleClientCommand("help", "показать справку", HelpRequest::new));
+        register(new SimpleClientCommand("info", "информация о коллекции", InfoRequest::new));
+        register(new SimpleClientCommand("show", "показать все продукты", ShowRequest::new));
+        register(new SimpleClientCommand("clear", "очистить коллекцию", ClearRequest::new));
+        register(new SimpleClientCommand("save", "сохранить коллекцию", SaveRequest::new));
+        register(new SimpleClientCommand("print_descending", "вывести в обратном порядке", PrintDescendingRequest::new));
+        register(new SimpleClientCommand("print_unique_manufacture_cost", "уникальные стоимости", PrintUniqueCostRequest::new));
+        register(new SimpleClientCommand("exit", "выход", ExitRequest::new));
+
 
         register(new AddClientCommand());
         register(new UpdateClientCommand());

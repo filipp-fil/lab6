@@ -31,10 +31,6 @@ public class Response implements Serializable {
         return new Response(true, null, products, null);
     }
 
-    public static Response withProduct(Product product) {
-        return new Response(true, null, null, product);
-    }
-
     public boolean isSuccess() { return success; }
     public String getMessage() { return message; }
     public List<Product> getProducts() { return products; }

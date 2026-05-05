@@ -1,7 +1,6 @@
 package server.command;
 
-import common.command.Request;
-import common.command.CommandType;
+import common.request.*;
 import common.response.Response;
 import server.collection.CollectionManager;
 import server.storage.FileManager;
@@ -35,25 +34,7 @@ public class CommandRegistry {
         commands.put(CommandType.FILTER_BY_MANUFACTURER, new FilterByManufacturerCommand(collectionManager));
         commands.put(CommandType.PRINT_DESCENDING, new PrintDescendingCommand(collectionManager));
         commands.put(CommandType.PRINT_UNIQUE_COST, new PrintUniqueCostCommand(collectionManager));
-        commands.put(CommandType.EXECUTE_SCRIPT, new ExecuteScriptCommand(collectionManager, this));
-    }
-
-    public String printHelp() {
-        StringBuilder sb = new StringBuilder();
-        sb.append("\nДоступные команды:\n");
-
-        for (Map.Entry<CommandType, Command> entry : commands.entrySet()) {
-            Command cmd = entry.getValue();
-            String name = cmd.getName();
-            String description = cmd.getDescription();
-
-            sb.append(String.format("  %-40s - %s\n", name, description));
-        }
-
-        sb.append(String.format("  %-40s - %s\n", "exit", "завершить работу клиента"));
-
-        return sb.toString();
-    }
+        commands.put(CommandType.EXECUTE_SCRIPT, new ExecuteScriptCommand(this));}
 
     public Response execute(Request request) {
         Command command = commands.get(request.getCommandType());
@@ -61,6 +42,17 @@ public class CommandRegistry {
             return command.execute(request);
         }
         return Response.error("Неизвестная команда: " + request.getCommandType());
+    }
+
+    public String printHelp() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("\nДоступные команды:\n");
+        for (Map.Entry<CommandType, Command> entry : commands.entrySet()) {
+            Command cmd = entry.getValue();
+            sb.append(String.format("  %-40s - %s\n", cmd.getName(), cmd.getDescription()));
+        }
+        sb.append(String.format("  %-40s - %s\n", "exit", "завершить работу клиента"));
+        return sb.toString();
     }
 
     public CollectionManager getCollectionManager() { return collectionManager; }

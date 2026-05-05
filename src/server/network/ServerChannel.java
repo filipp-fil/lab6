@@ -1,6 +1,6 @@
 package server.network;
 
-import common.command.Request;
+import common.request.Request;
 import common.response.Response;
 import server.command.CommandRegistry;
 
@@ -56,7 +56,7 @@ public class ServerChannel {
                     oos.flush();
                     System.out.println("Ответ отправлен");
 
-                    if (request.getCommandType() == common.command.CommandType.EXIT) {
+                    if (request.getCommandType() == common.request.CommandType.EXIT) {
                         System.out.println("Клиент запросил отключение");
                         break;
                     }

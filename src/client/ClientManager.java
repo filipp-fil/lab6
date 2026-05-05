@@ -2,7 +2,8 @@ package client;
 
 import client.console.ConsoleReader;
 import client.network.TcpClient;
-import common.command.Request;
+import common.request.HelpRequest;
+import common.request.Request;
 import common.response.Response;
 
 public class ClientManager {
@@ -84,7 +85,7 @@ public class ClientManager {
 
     private void loadHelpFromServer() {
         try {
-            Response response = client.sendRequest(Request.help());
+            Response response = client.sendRequest(new HelpRequest());
             if (response.isSuccess() && response.getMessage() != null) {
                 cachedHelp = response.getMessage();
                 System.out.println(cachedHelp);

@@ -1,7 +1,8 @@
 package client.command;
 
 import client.console.ConsoleReader;
-import common.command.Request;
+import common.request.RemoveByIdRequest;
+import common.request.Request;
 
 public class RemoveByIdClientCommand implements ClientCommand {
 
@@ -12,7 +13,7 @@ public class RemoveByIdClientCommand implements ClientCommand {
             return null;
         }
         try {
-            return Request.removeById(Long.parseLong(args));
+            return new RemoveByIdRequest(Long.parseLong(args));
         } catch (NumberFormatException e) {
             System.err.println("Неверный формат ID");
             return null;

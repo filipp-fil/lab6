@@ -1,6 +1,7 @@
 package server.command;
 
-import common.command.Request;
+import common.request.RemoveByIdRequest;
+import common.request.Request;
 import common.response.Response;
 import server.collection.CollectionManager;
 
@@ -13,7 +14,11 @@ public class RemoveByIdCommand implements Command {
 
     @Override
     public Response execute(Request request) {
-        long id = request.getId();
+        if (!(request instanceof RemoveByIdRequest req)) {
+            return Response.error("Неверный тип запроса");
+        }
+
+        long id = req.getId();
         boolean removed = collectionManager.removeById(id);
         if (removed) {
             return Response.success("Продукт с ID " + id + " удалён");

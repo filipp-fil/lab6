@@ -1,17 +1,19 @@
 package client.command;
 
-import client.console.ConsoleReader;
-import common.command.Request;
+import common.model.Product;
+import common.request.AddIfMaxRequest;
+import common.request.Request;
 
-public class AddIfMaxClientCommand implements ClientCommand {
+public class AddIfMaxClientCommand extends BaseClientCommand {
 
     @Override
-    public Request build(ConsoleReader console, String args) {
-        if (args != null && args.startsWith("{")) {
-            return Request.addIfMaxFromString(args);
-        } else {
-            return Request.addIfMax(console.readProduct());
-        }
+    protected Request createRequestWithProduct(Product product) {
+        return new AddIfMaxRequest(product);
+    }
+
+    @Override
+    protected Request createRequestFromString(String productString) {
+        return new AddIfMaxRequest(productString);
     }
 
     @Override

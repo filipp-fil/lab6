@@ -1,7 +1,7 @@
 package client.command;
 
 import client.console.ConsoleReader;
-import common.command.Request;
+import common.request.Request;
 import java.util.function.Supplier;
 
 public class SimpleClientCommand implements ClientCommand {

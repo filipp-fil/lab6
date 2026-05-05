@@ -1,7 +1,8 @@
 package client.command;
 
 import client.console.ConsoleReader;
-import common.command.Request;
+import common.request.Request;
+import common.request.UpdateRequest;
 
 public class UpdateClientCommand implements ClientCommand {
 
@@ -20,10 +21,10 @@ public class UpdateClientCommand implements ClientCommand {
                 String productData = args.substring(firstSpace + 1).trim();
 
                 if (productData.startsWith("{")) {
-                    return Request.updateFromString(id, productData);
+                    return new UpdateRequest(id, productData);
                 } else {
                     System.out.println("Введите новые данные для продукта (ID " + id + " будет сохранён):");
-                    return Request.update(id, console.readProduct());
+                    return new UpdateRequest(id, console.readProduct());
                 }
             } catch (NumberFormatException e) {
                 System.err.println("Неверный формат ID");
@@ -33,7 +34,7 @@ public class UpdateClientCommand implements ClientCommand {
             try {
                 long id = Long.parseLong(args);
                 System.out.println("Введите новые данные для продукта (ID " + id + " будет сохранён):");
-                return Request.update(id, console.readProduct());
+                return new UpdateRequest(id, console.readProduct());
             } catch (NumberFormatException e) {
                 System.err.println("Неверный формат ID");
                 return null;

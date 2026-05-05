@@ -1,7 +1,8 @@
 package client.command;
 
 import client.console.ConsoleReader;
-import common.command.Request;
+import common.request.ExecuteScriptRequest;
+import common.request.Request;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.Scanner;
@@ -14,7 +15,7 @@ public class ExecuteScriptClientCommand implements ClientCommand {
             System.err.println("Укажите имя файла");
             return null;
         }
-        return Request.executeScript(readScriptFile(args));
+        return new ExecuteScriptRequest(readScriptFile(args));
     }
 
     private String readScriptFile(String fileName) {

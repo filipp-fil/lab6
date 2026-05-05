@@ -1,7 +1,8 @@
 package client.command;
 
 import client.console.ConsoleReader;
-import common.command.Request;
+import common.request.FilterByManufacturerRequest;
+import common.request.Request;
 
 public class FilterByManufacturerClientCommand implements ClientCommand {
 
@@ -11,7 +12,7 @@ public class FilterByManufacturerClientCommand implements ClientCommand {
             System.err.println("Укажите имя производителя");
             return null;
         }
-        return Request.filterByManufacturer(args);
+        return new FilterByManufacturerRequest(args);
     }
 
     @Override

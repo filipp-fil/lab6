@@ -1,9 +1,10 @@
 package server.command;
 
-import common.command.Request;
+import common.request.Request;
+import common.request.UpdateRequest;
 import common.response.Response;
 import common.model.Product;
-import common.factory.ProductFactory;
+import server.factory.ProductFactory;
 import server.collection.CollectionManager;
 
 import java.util.Optional;
@@ -17,7 +18,11 @@ public class UpdateCommand implements Command {
 
     @Override
     public Response execute(Request request) {
-        long id = request.getId();
+        if (!(request instanceof UpdateRequest req)) {
+            return Response.error("Неверный тип запроса для update");
+        }
+
+        long id = req.getId();
 
         Optional<Product> oldProductOpt = collectionManager.findById(id);
 
@@ -26,10 +31,7 @@ public class UpdateCommand implements Command {
         }
 
         try {
-            Product newProductData = ProductFactory.createProduct(
-                    request.getProductString(),
-                    request.getProduct()
-            );
+            Product newProductData = ProductFactory.createProduct(request);
 
             Product oldProduct = oldProductOpt.get();
 

@@ -1,9 +1,9 @@
 package server.command;
 
-import common.command.Request;
+import common.request.Request;
 import common.response.Response;
 import common.model.Product;
-import common.factory.ProductFactory;
+import server.factory.ProductFactory;
 import server.collection.CollectionManager;
 
 public class AddIfMaxCommand implements Command {
@@ -16,10 +16,7 @@ public class AddIfMaxCommand implements Command {
     @Override
     public Response execute(Request request) {
         try {
-            Product product = ProductFactory.createProduct(
-                    request.getProductString(),
-                    request.getProduct()
-            );
+            Product product = ProductFactory.createProduct(request);
 
             product.setId(collectionManager.generateId());
 
