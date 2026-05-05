@@ -34,15 +34,6 @@ public class CollectionManager {
         return collection;
     }
 
-    public List<Product> getSortedByLocation() {
-        return collection.stream()
-                .sorted(Comparator.comparing(p -> {
-                    Location loc = p.getManufacturer().getPostalAddress().getTown();
-                    return loc.getName() + loc.getX() + loc.getY() + loc.getZ();
-                }))
-                .collect(Collectors.toList());
-    }
-
     public Optional<Product> findById(long id) {
         return collection.stream().filter(p -> p.getId() == id).findFirst();
     }

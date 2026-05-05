@@ -1,8 +1,9 @@
 package server.command;
 
-import common.command.Request;
+import common.request.Request;
 import common.response.Response;
 import common.model.Product;
+import server.factory.ProductFactory;
 import server.collection.CollectionManager;
 
 public class AddIfMaxCommand implements Command {
@@ -14,17 +15,19 @@ public class AddIfMaxCommand implements Command {
 
     @Override
     public Response execute(Request request) {
-        Product product = request.getProduct();
-        if (product == null) {
-            return Response.error("Не указан продукт для добавления");
-        }
+        try {
+            Product product = ProductFactory.createProduct(request);
 
-        product.setId(collectionManager.generateId());
+            product.setId(collectionManager.generateId());
 
-        if (collectionManager.addIfMax(product)) {
-            return Response.success("Добавлен (больше максимального)");
+            if (collectionManager.addIfMax(product)) {
+                return Response.success("Добавлен (больше максимального)");
+            }
+            return Response.success("Не добавлен (не больше максимального)");
+
+        } catch (ProductFactory.ProductCreationException e) {
+            return Response.error(e.getMessage());
         }
-        return Response.success("Не добавлен (не больше максимального)");
     }
 
     @Override

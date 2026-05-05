@@ -1,6 +1,6 @@
 package server.command;
 
-import common.command.Request;
+import common.request.Request;
 import common.response.Response;
 import server.collection.CollectionManager;
 import server.storage.FileManager;

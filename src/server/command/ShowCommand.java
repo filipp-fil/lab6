@@ -1,6 +1,6 @@
 package server.command;
 
-import common.command.Request;
+import common.request.Request;
 import common.response.Response;
 import common.model.Product;
 import server.collection.CollectionManager;
@@ -18,7 +18,7 @@ public class ShowCommand implements Command {
 
     @Override
     public Response execute(Request request) {
-        // Сортируем по ID
+
         List<Product> products = collectionManager.getCollection().stream()
                 .sorted(Comparator.comparingLong(Product::getId))
                 .collect(Collectors.toList());

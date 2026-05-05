@@ -1,6 +1,6 @@
 package server.network;
 
-import common.command.Request;
+import common.request.Request;
 import common.response.Response;
 import server.command.CommandRegistry;
 
@@ -30,22 +30,21 @@ public class ServerChannel {
             Socket clientSocket = serverSocket.accept();
             System.out.println("Клиент подключился: " + clientSocket.getInetAddress());
 
-            // Обрабатываем клиента в отдельном потоке
+
             new Thread(() -> handleClient(clientSocket)).start();
         }
     }
 
     private void handleClient(Socket clientSocket) {
-        // Используем try-with-resources для автоматического закрытия потоков и сокета
         try (clientSocket;
              ObjectInputStream ois = new ObjectInputStream(clientSocket.getInputStream());
              ObjectOutputStream oos = new ObjectOutputStream(clientSocket.getOutputStream())) {
 
-            // Увеличиваем буферы
+
             clientSocket.setReceiveBufferSize(65536);
             clientSocket.setSendBufferSize(65536);
 
-            // Цикл обработки команд от одного клиента
+
             while (true) {
                 try {
                     Request request = (Request) ois.readObject();
@@ -57,8 +56,7 @@ public class ServerChannel {
                     oos.flush();
                     System.out.println("Ответ отправлен");
 
-                    // Если клиент отправил exit, разрываем соединение
-                    if (request.getCommandType() == common.command.CommandType.EXIT) {
+                    if (request.getCommandType() == common.request.CommandType.EXIT) {
                         System.out.println("Клиент запросил отключение");
                         break;
                     }
