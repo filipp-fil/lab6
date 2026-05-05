@@ -1,6 +1,7 @@
 package server.command;
 
-import common.command.Request;
+import common.request.FilterByManufacturerRequest;
+import common.request.Request;
 import common.response.Response;
 import common.model.Product;
 import server.collection.CollectionManager;
@@ -16,7 +17,11 @@ public class FilterByManufacturerCommand implements Command {
 
     @Override
     public Response execute(Request request) {
-        String name = request.getArgs()[0];
+        if (!(request instanceof FilterByManufacturerRequest req)) {
+            return Response.error("Неверный тип запроса");
+        }
+
+        String name = req.getName();
         List<Product> products = collectionManager.filterByManufacturer(name);
 
         if (products.isEmpty()) {

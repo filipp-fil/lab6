@@ -1,17 +1,19 @@
 package client.command;
 
-import client.console.ConsoleReader;
-import common.command.Request;
+import common.model.Product;
+import common.request.AddIfMinRequest;
+import common.request.Request;
 
-public class AddIfMinClientCommand implements ClientCommand {
+public class AddIfMinClientCommand extends BaseClientCommand {
 
     @Override
-    public Request build(ConsoleReader console, String args) {
-        if (args != null && args.startsWith("{")) {
-            return Request.addIfMinFromString(args);
-        } else {
-            return Request.addIfMin(console.readProduct());
-        }
+    protected Request createRequestWithProduct(Product product) {
+        return new AddIfMinRequest(product);
+    }
+
+    @Override
+    protected Request createRequestFromString(String productString) {
+        return new AddIfMinRequest(productString);
     }
 
     @Override

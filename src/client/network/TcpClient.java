@@ -1,6 +1,7 @@
 package client.network;
 
-import common.command.Request;
+import common.request.ExitRequest;
+import common.request.Request;
 import common.response.Response;
 import java.io.*;
 import java.net.Socket;
@@ -42,11 +43,10 @@ public class TcpClient {
     public void disconnect() {
         try {
             if (out != null) {
-                out.writeObject(Request.exit());
+                out.writeObject(new ExitRequest());
                 out.flush();
             }
         } catch (IOException e) {
-            // Игнорируем
         }
         try { if (in != null) in.close(); } catch (IOException e) {}
         try { if (out != null) out.close(); } catch (IOException e) {}

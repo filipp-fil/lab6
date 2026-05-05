@@ -1,17 +1,19 @@
 package client.command;
 
-import client.console.ConsoleReader;
-import common.command.Request;
+import common.model.Product;
+import common.request.RemoveGreaterRequest;
+import common.request.Request;
 
-public class RemoveGreaterClientCommand implements ClientCommand {
+public class RemoveGreaterClientCommand extends BaseClientCommand {
 
     @Override
-    public Request build(ConsoleReader console, String args) {
-        if (args != null && args.startsWith("{")) {
-            return Request.removeGreaterFromString(args);
-        } else {
-            return Request.removeGreater(console.readProduct());
-        }
+    protected Request createRequestWithProduct(Product product) {
+        return new RemoveGreaterRequest(product);
+    }
+
+    @Override
+    protected Request createRequestFromString(String productString) {
+        return new RemoveGreaterRequest(productString);
     }
 
     @Override

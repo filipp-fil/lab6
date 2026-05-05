@@ -1,17 +1,19 @@
 package client.command;
 
-import client.console.ConsoleReader;
-import common.command.Request;
+import common.model.Product;
+import common.request.AddRequest;
+import common.request.Request;
 
-public class AddClientCommand implements ClientCommand {
+public class AddClientCommand extends BaseClientCommand {
 
     @Override
-    public Request build(ConsoleReader console, String args) {
-        if (args != null && args.startsWith("{")) {
-            return Request.addFromString(args);
-        } else {
-            return Request.add(console.readProduct());
-        }
+    protected Request createRequestWithProduct(Product product) {
+        return new AddRequest(product);
+    }
+
+    @Override
+    protected Request createRequestFromString(String productString) {
+        return new AddRequest(productString);
     }
 
     @Override
